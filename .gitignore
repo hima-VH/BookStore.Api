@@ -1,0 +1,53 @@
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+## .NET
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+dotnet-install.sh
+
+## User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+
+## Logs
+*.log
+logs/
+artifacts/
+
+## Test results and coverage
+TestResults/
+*.trx
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
+
+## ASP.NET local development
+appsettings.Local.json
+appsettings.*.local.json
+DataProtectionKeys/
+
+## SQLite local database files
+*.db
+*.db-shm
+*.db-wal
+
+## OS files
+.DS_Store
+Thumbs.db

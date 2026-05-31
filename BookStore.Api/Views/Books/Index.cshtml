@@ -1,0 +1,132 @@
+@model List<BookStore.Api.Models.Book>
+
+@{
+    ViewData["Title"] = "BookStore";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 32px;
+            color: #1f2937;
+            background: #f8fafc;
+        }
+
+        h1 {
+            margin-bottom: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #111827;
+            color: white;
+        }
+
+        .empty {
+            padding: 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+        }
+
+        .actions {
+            margin-bottom: 16px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 14px;
+            color: white;
+            background: #2563eb;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .small-button {
+            display: inline-block;
+            padding: 6px 10px;
+            color: white;
+            background: #4b5563;
+            border: 0;
+            border-radius: 4px;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .danger {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <h1>BookStore</h1>
+
+    <div class="actions">
+        <a class="button" asp-controller="Home" asp-action="Create">Add Book</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty">No books found.</div>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                    <th>Price</th>
+                    <th>Published</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model)
+                {
+                    <tr>
+                        <td>@book.Title</td>
+                        <td>@book.Author</td>
+                        <td>@book.Genre?.Name</td>
+                        <td>@book.Price.ToString("0.00")</td>
+                        <td>@book.PublishedDate</td>
+                        <td>
+                            <div class="row-actions">
+                                <a class="small-button" asp-controller="Home" asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                                <form asp-controller="Home" asp-action="Delete" asp-route-id="@book.Id" method="post">
+                                    <button class="small-button danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</body>
+</html>
